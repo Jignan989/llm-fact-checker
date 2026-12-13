@@ -1,0 +1,14 @@
+seed: 42
+device: cpu
+batch_size: 8
+eval_size: 50
+calibration_size: 90
+distractor_pages: 500
+corpus: data/wiki_subset/dev.parquet
+decomposition: llm
+generator_model: Qwen/Qwen2.5-0.5B-Instruct
+verifier_model: cross-encoder/nli-deberta-v3-small
+retriever: bm25
+aggregation: max
+threshold: 0.65
+top_k: 5

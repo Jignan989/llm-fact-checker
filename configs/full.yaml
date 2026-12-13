@@ -1,0 +1,14 @@
+seed: 42
+device: cuda
+batch_size: 16
+eval_size: 2000
+calibration_size: 300
+distractor_pages: 20000
+corpus: data/wiki_subset/full.parquet
+decomposition: llm
+generator_model: Qwen/Qwen2.5-1.5B-Instruct
+verifier_model: MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli
+retriever: hybrid
+aggregation: max
+threshold: 0.65
+top_k: 5
