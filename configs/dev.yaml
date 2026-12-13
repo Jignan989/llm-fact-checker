@@ -11,4 +11,4 @@ verifier_model: cross-encoder/nli-deberta-v3-small
 retriever: bm25
 aggregation: max
 threshold: 0.65
-top_k: 5
+top_k: 1
