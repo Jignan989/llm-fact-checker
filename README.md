@@ -4,7 +4,7 @@ A research pipeline for claim decomposition, evidence retrieval, and natural-lan
 
 ## Windows setup
 
-Use Python 3.10–3.12. From the repository root in PowerShell:
+Use Python 3.10–3.12 and run the following commands from the repository root in PowerShell.
 
     py -3.12 -m venv .venv
     . .\.venv\Scripts\Activate.ps1
@@ -29,7 +29,7 @@ Run these commands from the repository root with the virtual environment active.
 
 The first run downloads the official FEVER Wikipedia archive (1.71 GB) and the selected models. Only the subset is indexed. Use python -m app.demo --example to print the Marie Curie example against the bundled passages. In the UI, paste an answer to check it directly, or enter a question to generate one. The answer-level score is the fraction of extracted claims labeled REFUTED. NEI means the selected evidence was insufficient. A score of 0% is possible even if all claims are NEI.
 
-To generate 50 answers and proposed claims for hand labeling:
+This command generates 50 answers and proposed claims for hand labeling.
 
     python scripts/generate.py --config configs/dev.yaml --limit 50
 
@@ -48,7 +48,7 @@ Install the official [Google Colab extension](https://marketplace.visualstudio.c
 
 Use the same output location for every notebook so model selection, thresholds, and checkpoints carry forward. Drive writes directly to /content/drive/MyDrive/llm-fact-checker/outputs. If Drive mounting fails, enter a private Hugging Face dataset repo and a write token when prompted. Setup restores its checkpoints, and the evaluator mirrors new checkpoints during the run. The final fallback prints compact metrics in the notebook. That fallback preserves the summary only. With Drive or HF storage, rerun the same cell with identical settings after a reconnect. Evaluation resumes from the last complete FEVER block of 100 claims or the last saved block of complete answers. Do not run two kernels against the same experiment directory simultaneously.
 
-To run the same experiment scripts from a GPU shell:
+The following commands run the same experiment stages from a GPU shell.
 
     python scripts/build_wiki_subset.py --config configs/full.yaml
     python scripts/run_ablations.py --config configs/full.yaml --stage verifiers

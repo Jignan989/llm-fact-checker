@@ -2,11 +2,11 @@
 
 ## Abstract
 
-This project studies a pretrained pipeline that decomposes generated answers into factual claims, retrieves a small set of Wikipedia passages, and predicts whether each claim is supported, refuted, or lacks sufficient evidence. Controlled FEVER experiments vary evidence availability, retrieval, verifier, and aggregation. Biography and custom-answer experiments measure the effect of decomposition. Full experiment findings and comparative conclusions: TODO.
+This project studies a pretrained pipeline that decomposes generated answers into factual claims, retrieves a small set of Wikipedia passages, and predicts whether each claim is supported, refuted, or lacks sufficient evidence. Controlled FEVER experiments vary evidence availability, retrieval, verifier, and aggregation. Biography and custom-answer experiments measure the effect of decomposition. The full experiment findings are pending.
 
 ## Introduction
 
-Research question: Can a lightweight decomposition, retrieval, and inference pipeline detect hallucinated facts, and which component contributes most?
+Can a lightweight decomposition, retrieval, and inference pipeline detect hallucinated facts, and which component contributes most?
 
 An answer can contain accurate and inaccurate assertions in the same sentence. Claim-level labels let a reader locate unsupported assertions and inspect the associated evidence. The answer-level score is the share of extracted claims labeled refuted.
 

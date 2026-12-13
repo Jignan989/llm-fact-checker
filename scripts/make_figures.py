@@ -125,7 +125,8 @@ def main() -> None:
     if local:
         rendered += table([{"Run": row["name"], "Claims": row["n"], "Macro-F1": fmt(row["macro_f1"]),
                             "95% CI": interval(row), "Refuted F1": fmt(row["hallucination"]["f1"]),
-                            "Page recall@1": fmt(row.get("page_recall_at_k", {}).get("1"))}
+                            "Page recall@1": ("N/A" if row["mode"] == "gold"
+                                              else fmt(row["page_recall_at_k"].get("1")))}
                            for row in local], "Local CPU validation", figures)
     summary = "# Experiment results\n\n" + rendered
     (output / "results_summary.md").write_text(summary, encoding="utf-8")
