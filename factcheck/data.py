@@ -331,6 +331,17 @@ def load_factscore(path: Path) -> list[AnswerExample]:
     return records
 
 
+def select_answers(rows: list[AnswerExample], limit: int | None, seed: int) -> list[AnswerExample]:
+    """Select the same deterministic answer subset for corpus building and evaluation."""
+    if limit is None:
+        return rows
+    if limit < 1:
+        raise ValueError("Answer limit must be positive")
+    shuffled = list(rows)
+    random.Random(seed).shuffle(shuffled)
+    return shuffled[:limit]
+
+
 def load_custom(path: Path) -> list[AnswerExample]:
     """Join completed custom labels to the original answers by answer_id."""
     answer_file = path.with_name("answers.jsonl")

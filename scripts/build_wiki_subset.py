@@ -8,7 +8,7 @@ from pathlib import Path
 from factcheck.config import config_from_args, parser_for
 from factcheck.data import (
     build_wiki_subset, fetch_factscore, gold_passages, load_factscore, load_fever,
-    stratified_splits, title_key, wiki_archive, write_corpus,
+    select_answers, stratified_splits, title_key, wiki_archive, write_corpus,
 )
 
 
@@ -37,7 +37,7 @@ def main() -> None:
         output = args.output or Path(config.corpus)
     else:
         records = load_factscore(fetch_factscore(Path(config.factscore_path), cache_dir))
-        selected = records[:args.limit]
+        selected = select_answers(records, args.limit, config.seed)
         titles = {row.topic for row in selected if row.topic}
         diagnostics = {
             "source": "FActScore official human biography annotations", "source_size": len(records),

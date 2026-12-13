@@ -15,7 +15,7 @@ from tqdm.auto import tqdm
 from .config import Config
 from .data import (
     LABELS, AnswerExample, ClaimExample, Passage, fetch_factscore, gold_passages, load_corpus,
-    load_custom, load_factscore, load_fever, stratified_splits, title_key,
+    load_custom, load_factscore, load_fever, select_answers, stratified_splits, title_key,
 )
 from .metrics import answer_spearman, binary_f1_interval, binary_prf, classification, f1_intervals, recall_at_k
 from .numeric import numbers
@@ -199,11 +199,7 @@ def run_answers(
         rows = load_factscore(fetch_factscore(Path(config.factscore_path), Path(config.cache_dir)))
     else:
         rows = load_custom(Path(config.custom_path))
-    if limit is not None:
-        import random
-
-        random.Random(config.seed).shuffle(rows)
-        rows = rows[:limit]
+    rows = select_answers(rows, limit, config.seed)
     if not rows:
         raise ValueError("No labeled answers selected")
     checker = FactChecker(config)
