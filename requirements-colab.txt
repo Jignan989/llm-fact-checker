@@ -1,0 +1,5 @@
+rank_bm25>=0.2.2,<1
+faiss-cpu>=1.10,<2
+sentence-transformers>=3.4,<6
+gradio>=5.20,<6
+pyyaml>=6,<7
